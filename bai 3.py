@@ -1,25 +1,52 @@
+LINE = 67 * "-"
 """ 
-    Phân tích lỗi: 
-    - Luồng thuộc thi:
-    Cho người dùng nhập tuổi và nhập cân nậng
-    sau đó check điều kiện nếu tuổi >= 18 hoặc cân nặng phải lớn hơn hoặc bằng 50
-    thì in đủ điều kiện để đi hến máu
-    -- Lỗi:
-        + điều lỗi xảy ra khi dùng toán tử OR thì khi một người có cân nặng nhẹ nhưng tuổi hợp lý
-        thì vẫn sẽ được 
-        ==> Từ đó gây ra lỗi
-    phân biệt and và or
-        + And: khi đúng khi mà  chỉ khi cả 2 đúng
-        + Or: đúng khi 1 trong 2 đúng
-    sửa lỗi
+    luồng logic:
+        + Đầu vào: là tên bệnh nhân + với tuổi của bệnh nhân
+        + Đầu ra: là thông báo của người bệnh nhân đó
+    TRƯỚC KHI KIỂM TRA:
+        + ta sẽ test xem tên bệnh nhân có hợp lệ 
+        + và check xem tuổi có hợp lệ hay không ?
+    
+    Kiểm tra tuổi bệnh nhân đó xét xem có phải cần vào trong bảng
+    xếp hạng hay không ?
+
+    NẾU TUỔI DƯỚI 6 HOẶC TUỔI TỪ 80 TRỞ NÊN THÌ SẼ ƯU TIÊN
+    CÒN NGƯỢC LẠI SẼ ĐƯỢC KHÁM THƯỜNG
+
 """
+while True:
+    patient_name = input("Vui lòng nhập tên của bệnh nhân: ")
+    if ( not patient_name):
+        print("Không được để tên bệnh nhân trống !")
+        continue
+    
+    name_without_space = patient_name.replace(" ", "")
+    if(not  name_without_space.isalnum()):
+        print("Tên bệnh nhân không có ký hiệu đặc biệt !")
+        continue
 
-print("---  BLOOD  DONOR SCREENING SYSTEM ---")
-donor_age = int(input("Enter donor's age: "))
-donor_weight = float(input("Enter donor's weight (kg): "))
+    break
 
-if donor_age >= 18 and donor_weight >= 50:
-    print("Result: ELIGIBLE. Please proceed to the blood donation room")
+while True:
+    patient_age = int(input("Vui lòng nhập tuổi của bệnh nhân đó: "))
+    if (patient_age < 0 or patient_age > 150):
+        print("Tuổi không được dưới 1 hoặc trên 150 ;;-;")
+        continue
+    break
+
+result = ""
+if (patient_age < 6):
+    result = "ƯU TIÊN: Bệnh nhi - Chuyển thẳng phòng khám Nhi."
+elif (patient_age < 80):
+    result = "KHÁM THƯỜNG: Vui lòng lấy số thứ tự và chờ tới lượt tại sảnh."
 else:
-    print("Result: NOT ELIGIBLE. Thank you for your interest")
+    result = "ƯU TIÊN: Người cao tuổi - Hỗ trợ xe lăn, chuyển phòng khám Lão khoa."
 
+print(LINE)
+
+print(
+    f"Tên bệnh nhân: {patient_name} \n"
+    f"Tuổi của bệnh nhân: {patient_age} \n"
+    f"Két quả phân luồng: {result} \n"
+)
+print(LINE)
